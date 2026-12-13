@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import { site } from "../data/site";
 import "../styles/global.css";
 
@@ -23,6 +24,7 @@ const currentPath = Astro.url.pathname;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f4f2eb" />
     <title>{pageTitle}</title>
+    <Analytics />
   </head>
   <body>
     <header class="site-header">
