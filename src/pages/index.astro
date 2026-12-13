@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { latestWriting, projects, site } from "../data/site";
+import { projects, site, zennArticles } from "../data/site";
 
 const recentPost = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())[0];
@@ -83,18 +83,18 @@ const recentPost = (await getCollection("blog", ({ data }) => !data.draft))
       </div>
       <a
         class="journal-entry"
-        href={recentPost ? `/blog/${recentPost.id}/` : latestWriting.link}
+        href={recentPost ? `/blog/${recentPost.id}/` : zennArticles[0].link}
         target={recentPost ? undefined : "_blank"}
         rel={recentPost ? undefined : "noreferrer"}
       >
         <span class="eyebrow">LATEST NOTE <span>↗</span></span>
-        <strong>{recentPost ? recentPost.data.title : latestWriting.title}</strong>
+        <strong>{recentPost ? recentPost.data.title : zennArticles[0].title}</strong>
         <span class="journal-entry-meta">
-          <span>{recentPost ? recentPost.data.category : latestWriting.category}</span>
+          <span>{recentPost ? recentPost.data.category : zennArticles[0].category}</span>
           {recentPost ? (
             <time datetime={recentPost.data.pubDate.toISOString()}>{recentPost.data.pubDate.toLocaleDateString("ja-JP")}</time>
           ) : (
-            <time datetime={latestWriting.date}>{latestWriting.date}</time>
+            <time datetime={zennArticles[0].date}>{zennArticles[0].date}</time>
           )}
         </span>
       </a>

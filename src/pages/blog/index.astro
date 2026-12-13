@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { latestWriting, site } from "../../data/site";
+import { site, zennArticles } from "../../data/site";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
@@ -29,11 +29,13 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
       )) : (
         <p class="empty-state">Markdownの記事はまだありません。<code>src/content/blog/</code>に記事を追加すると、ここに表示されます。</p>
       )}
-      <a class="writing-row" href={latestWriting.link} target="_blank" rel="noreferrer">
-        <time datetime={latestWriting.date}>{latestWriting.date}</time>
-        <div><span class="project-category">ZENN / {latestWriting.category}</span><h2>{latestWriting.title}</h2><p>Zenn上で公開している記事。</p></div>
-        <span class="project-arrow">↗</span>
-      </a>
+      {zennArticles.map((article) => (
+        <a class="writing-row" href={article.link} target="_blank" rel="noreferrer">
+          <time datetime={article.date}>{article.date}</time>
+          <div><span class="project-category">ZENN / {article.category}</span><h2>{article.title}</h2><p>Zenn上で公開している記事。</p></div>
+          <span class="project-arrow">↗</span>
+        </a>
+      ))}
     </section>
   </div>
 </SiteLayout>

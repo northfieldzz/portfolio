@@ -54,9 +54,23 @@ export const projects = [
   },
 ];
 
-export const latestWriting = {
-  title: "Unkeyとかあるけど重いのでGoでAPIキー管理ゲートウェイ「Tollgate」を作った話",
-  date: "2026-12-11",
-  category: "DEVELOPMENT LOG",
-  link: site.zenn,
-};
+export const zennArticles = [
+  {
+    title: "Tollgate開発記(3) 平文キーは残さないしヘッダー矛盾したら403を返すようにした",
+    date: "2026-12-13",
+    category: "DEVELOPMENT LOG",
+    link: `${site.zenn}/articles/tollgate-dev-03-key-security-failfast`,
+  },
+  {
+    title: "Tollgate開発記(2) ローカルでDocker立てたくないのでSQLiteからクラウドNoSQLまで乗せてみた",
+    date: "2026-12-12",
+    category: "DEVELOPMENT LOG",
+    link: `${site.zenn}/articles/tollgate-dev-02-multi-storage`,
+  },
+  {
+    title: "Unkeyとかあるけど重いのでGoでAPIキー管理ゲートウェイ「Tollgate」を作った話",
+    date: "2026-12-11",
+    category: "DEVELOPMENT LOG",
+    link: `${site.zenn}/articles/tollgate-dev-01-why-i-built-it`,
+  },
+];
