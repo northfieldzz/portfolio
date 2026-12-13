@@ -1,0 +1,30 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { site } from "../data/site";
+---
+
+<SiteLayout title="Discord">
+  <div class="container">
+    <header class="page-heading">
+      <p class="eyebrow">COMMUNITY / DISCORD</p>
+      <h1>ゲームしたり、<br /><span>通話で話したり。</span></h1>
+      <p>{site.discord.description}</p>
+    </header>
+    <section class="discord-layout">
+      <div class="discord-copy">
+        <h2>気楽に集まれる場所。</h2>
+        <p>自分が管理しているサーバーで、PCゲームを遊んだり、ボイスチャットで話したり。配信やアニメを一緒に見ることもあります。勝ち負けや上手さより、集まって過ごす時間を楽しむコミュニティです。</p>
+        <p>参加方法やサーバーの詳しい案内は、公開用の招待リンクを設定したあとに掲載します。</p>
+      </div>
+      <div class="discord-card">
+        <div class="discord-card-header"><span class="discord-mark">#</span><div><span class="project-category">COMMUNITY</span><h2>Discord</h2></div></div>
+        <div class="tag-list">{site.discord.topics.map((topic) => <span class="tag">{topic}</span>)}</div>
+        {site.discord.inviteUrl ? (
+          <a class="button button-primary" href={site.discord.inviteUrl} target="_blank" rel="noreferrer">サーバーに参加する <span>↗</span></a>
+        ) : (
+          <p class="invite-note">招待リンクは未設定です。</p>
+        )}
+      </div>
+    </section>
+  </div>
+</SiteLayout>

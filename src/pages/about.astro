@@ -1,0 +1,40 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { site } from "../data/site";
+---
+
+<SiteLayout title="プロフィール">
+  <div class="container">
+    <header class="page-heading">
+      <p class="eyebrow">ABOUT / NORTHFIELD</p>
+      <h1>面白いと思ったら、<br /><span>仕組みから考える。</span></h1>
+      <p>ソフトウェアをつくりながら、設計の理由やその周辺にあることを記録しています。</p>
+    </header>
+    <section class="profile-layout">
+      <aside class="profile-aside">
+        <div class="profile-avatar">n.</div>
+        <strong>{site.name}</strong>
+        <span>{site.role}</span>
+        <div class="profile-links">
+          <a href={site.github} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+          <a href={site.zenn} target="_blank" rel="noreferrer">Zenn <span>↗</span></a>
+          <a href={site.organization} target="_blank" rel="noreferrer">kanmon-hq <span>↗</span></a>
+        </div>
+      </aside>
+      <div class="profile-copy">
+        <p>northfieldです。個人ではOSSのゲートウェイをつくり、開発の過程や設計についてZennに書いています。</p>
+        <p>「何を作るか」だけでなく、「どこまでを一つの仕組みに任せるか」を考えるのが好きです。Tollgate、Kura、Porticoは、それぞれの役割を分けながら育てているプロジェクトです。</p>
+        <p>{site.homelab.description}</p>
+        <h2>ものづくりで気にしていること</h2>
+        <ul>
+          <li>使う理由と、解決する問題をはっきりさせる</li>
+          <li>責務を分けて、組み合わせられる形にする</li>
+          <li>複雑にする前に、もっとシンプルにできないか考える</li>
+          <li>トラブルは症状だけでなく、根本の原因から見ていく</li>
+        </ul>
+        <h2>コードの外では</h2>
+        <p>バイクで出かけたり、自宅の小さなサーバー環境を触ったり。博物館や温泉、ラーメン屋を探すのも好きです。技術の話だけでなく、気になったことを自分で調べて試す時間を楽しんでいます。</p>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

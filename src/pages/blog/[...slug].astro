@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formattedDate = post.data.pubDate.toLocaleDateString("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<SiteLayout title={post.data.title} description={post.data.description}>
+  <article class="container">
+    <header class="page-heading">
+      <a class="eyebrow" href="/blog">← ALL NOTES</a>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">{formattedDate}　/　{post.data.category}</p>
+      <p>{post.data.description}</p>
+    </header>
+    <div class="prose markdown-content">
+      <Content />
+      <p><a href="/blog">← 記事一覧へ戻る</a></p>
+    </div>
+  </article>
+</SiteLayout>
