@@ -1,5 +1,6 @@
 ---
 import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 import { site } from "../data/site";
 import "../styles/global.css";
 
@@ -25,6 +26,7 @@ const currentPath = Astro.url.pathname;
     <meta name="theme-color" content="#f4f2eb" />
     <title>{pageTitle}</title>
     <Analytics />
+    <SpeedInsights />
   </head>
   <body>
     <header class="site-header">
