@@ -23,7 +23,7 @@ export const site = {
     description:
       "ゲームで遊んだり、通話で話したり、配信やアニメを一緒に見たり。気負わず集まれる場所です。",
     topics: ["PCゲーム", "ボイスチャット", "同時視聴"],
-    inviteUrl: "",
+    inviteUrl: "https://discord.gg/WbshTcg3Xe",
   },
 };
 
