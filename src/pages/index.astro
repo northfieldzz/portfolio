@@ -8,116 +8,117 @@ const recentPost = (await getCollection("blog", ({ data }) => !data.draft))
 ---
 
 <SiteLayout>
-  <div class="container">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">{site.role}</p>
-        <h1>仕組みを考え、<br /><span>つくる。</span></h1>
-        <p class="hero-description">{site.description}</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">プロジェクトを見る <span>↓</span></a>
-          <a class="text-link" href={site.github} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+  <div class="container field-notebook">
+    <section class="field-hero">
+      <div class="field-hero-meta">
+        <p class="eyebrow">FIELD NOTES / {site.role}</p>
+        <span>PERSONAL ARCHIVE <span class="field-meta-mark">—</span> 001</span>
+      </div>
+      <div class="field-hero-main">
+        <h1>作る。<br />動かす。<br /><span>確かめる。</span></h1>
+        <div class="field-hero-aside">
+          <p>{site.description}</p>
+          <a class="text-link" href="#projects">記録を読む <span>↓</span></a>
         </div>
       </div>
-      <div class="system-card" aria-label="Tollgate、Kura、Porticoのプロジェクト構成">
-        <div class="system-card-heading"><span>OPEN SOURCE PROJECTS</span><span>GATEWAY STACK</span></div>
-        <div class="system-map">
-          {projects.map((project, index) => (
-            <a class="system-node" href={project.link} target="_blank" rel="noreferrer">
-              <span class="node-index">0{index + 1}</span>
-              <span class="node-copy"><strong>{project.name}</strong><small>{project.category}</small></span>
-              <span class="node-arrow">↗</span>
-            </a>
-          ))}
-        </div>
-        <p class="system-card-foot"><span class="connection-line"></span> 小さく分けて、必要な仕組みをつくる。</p>
+      <div class="work-cycle" aria-label="ものづくりの流れ: 作る、動かす、観測する、記録する">
+        <p class="eyebrow">A LOOP I RETURN TO</p>
+        <ol>
+          <li><span>01</span><strong>作る</strong><small>BUILD</small></li>
+          <li><span>02</span><strong>動かす</strong><small>RUN</small></li>
+          <li><span>03</span><strong>観測する</strong><small>OBSERVE</small></li>
+          <li><span>04</span><strong>記録する</strong><small>RECORD</small></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 / OPEN SOURCE</p><h2>つくっているもの</h2></div>
+    <section class="field-section" id="projects">
+      <div class="field-section-heading">
+        <span class="field-section-index">01</span>
+        <p class="eyebrow">OPEN SOURCE / PROJECTS</p>
+        <h2>役割を分けて、<br />仕組みをつくる。</h2>
         <a class="text-link" href={site.organization} target="_blank" rel="noreferrer">kanmon-hq <span>↗</span></a>
       </div>
-      <div class="project-grid">
+      <div class="project-ledger">
         {projects.map((project, index) => (
-          <a class="project-card" href={project.link} target="_blank" rel="noreferrer">
-            <div class="project-card-top"><span class="project-index">0{index + 1}</span><span class="project-category">{project.category}</span><span class="project-arrow">↗</span></div>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <div class="tag-list">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          <a class="project-entry" href={project.link} target="_blank" rel="noreferrer">
+            <span class="entry-index">0{index + 1}</span>
+            <span class="entry-category">{project.category}</span>
+            <span class="entry-details">
+              <strong>{project.name}</strong>
+              <span>{project.description}</span>
+              <span class="entry-tags">{project.tags.join(" / ")}</span>
+            </span>
+            <span class="entry-arrow" aria-hidden="true">↗</span>
           </a>
         ))}
       </div>
     </section>
 
-    <section class="section lab-section">
-      <div>
-        <p class="eyebrow">02 / HOMELAB & RELIABILITY</p>
+    <section class="field-section field-lab" id="lab">
+      <div class="field-section-heading">
+        <span class="field-section-index">02</span>
+        <p class="eyebrow">HOMELAB / RELIABILITY</p>
         <h2>組んで終わりにせず、<br />動きを確かめる。</h2>
         <p>{site.homelab.description}</p>
       </div>
-      <div class="lab-panel">
-        <div class="lab-panel-heading"><span>AREAS OF EXPLORATION</span><span class="lab-panel-mark">~/lab</span></div>
-        <div class="lab-tags">
+      <div class="lab-notebook">
+        <div class="lab-notebook-heading"><span>AREAS OF EXPLORATION</span><span>~/lab</span></div>
+        <ol>
           {site.homelab.topics.map((topic, index) => (
-            <div class="lab-topic"><span>0{index + 1}</span><strong>{topic}</strong><i>↗</i></div>
+            <li><span>0{index + 1}</span><strong>{topic}</strong></li>
           ))}
-        </div>
-        <p class="lab-panel-foot">構築 → 検証 → 原因を追う → 再現できる形にする</p>
+        </ol>
+        <p>構築 <i>→</i> 検証 <i>→</i> 原因を追う <i>→</i> 再現できる形にする</p>
       </div>
     </section>
 
-    <section class="section journal-section">
-      <div class="journal-intro">
-        <p class="eyebrow">03 / DEV JOURNAL</p>
+    <section class="field-section field-journal">
+      <div class="field-section-heading">
+        <span class="field-section-index">03</span>
+        <p class="eyebrow">DEV JOURNAL / ZENN</p>
         <h2>つくる過程も、<br />書き残す。</h2>
-        <p>ZennにOSSの開発日記を書いています。設計の判断や、手を動かして分かったことを少しずつ。</p>
+        <p>設計の判断や、手を動かして分かったことを少しずつ記録しています。</p>
         <a class="text-link" href={site.zenn} target="_blank" rel="noreferrer">Zennの記事一覧 <span>↗</span></a>
       </div>
       <a
-        class="writing-card"
+        class="journal-entry"
         href={recentPost ? `/blog/${recentPost.id}/` : latestWriting.link}
         target={recentPost ? undefined : "_blank"}
         rel={recentPost ? undefined : "noreferrer"}
       >
-        <div class="writing-card-top"><span class="eyebrow">LATEST NOTE</span><span class="project-arrow">↗</span></div>
-        <h3>{recentPost ? recentPost.data.title : latestWriting.title}</h3>
-        <div class="writing-card-meta">
+        <span class="eyebrow">LATEST NOTE <span>↗</span></span>
+        <strong>{recentPost ? recentPost.data.title : latestWriting.title}</strong>
+        <span class="journal-entry-meta">
           <span>{recentPost ? recentPost.data.category : latestWriting.category}</span>
           {recentPost ? (
             <time datetime={recentPost.data.pubDate.toISOString()}>{recentPost.data.pubDate.toLocaleDateString("ja-JP")}</time>
           ) : (
             <time datetime={latestWriting.date}>{latestWriting.date}</time>
           )}
-        </div>
+        </span>
       </a>
     </section>
 
-    <section class="section split-section">
-      <div>
-        <p class="eyebrow">04 / OUTSIDE THE TERMINAL</p>
-        <h2>コードの外にも、<br />興味のあること。</h2>
-        <p>バイクで走ったり、博物館や温泉に出かけたり。技術に限らず、気になったものを調べたり試したりしています。</p>
+    <section class="field-section field-life">
+      <div class="field-section-heading">
+        <span class="field-section-index">04</span>
+        <p class="eyebrow">OFF THE BENCH</p>
+        <h2>技術の外にも、<br />好きな時間がある。</h2>
+        <p>バイクで出かけたり、博物館や温泉を探したり。気になったものを自分で見に行くのが好きです。</p>
       </div>
-      <div class="interest-list">
-        <div><span class="interest-symbol">↗</span><span>Motorcycle & touring</span><span class="interest-note">走って、整備してみる</span></div>
-        <div><span class="interest-symbol">◎</span><span>Museums & places</span><span class="interest-note">博物館、温泉、道の駅</span></div>
-        <div><span class="interest-symbol">⌘</span><span>Food & discoveries</span><span class="interest-note">ラーメン、気になる場所</span></div>
-      </div>
-    </section>
-
-    <section class="section community-section">
-      <div class="community-copy">
-        <p class="eyebrow">05 / COMMUNITY</p>
-        <h2>Discordで、<br />一緒に遊ぶ。</h2>
-        <p>{site.discord.description}</p>
-        <a class="text-link" href="/discord">コミュニティについて <span>↗</span></a>
-      </div>
-      <div class="community-card">
-        <span class="community-mark">#</span>
-        <div><strong>Discord</strong><p>PCゲーム・通話・同時視聴</p></div>
-        <span class="community-arrow">↗</span>
+      <div class="field-life-content">
+        <ul class="interest-list">
+          <li><span>01</span><strong>Motorcycle & touring</strong><small>走って、整備してみる</small></li>
+          <li><span>02</span><strong>Museums & places</strong><small>博物館、温泉、道の駅</small></li>
+          <li><span>03</span><strong>Food & discoveries</strong><small>ラーメン、気になる場所</small></li>
+        </ul>
+        <a class="community-note" href="/discord">
+          <span class="eyebrow">COMMUNITY / DISCORD</span>
+          <strong>一緒に遊ぶ場所も、<br />つくっています。</strong>
+          <span>{site.discord.description}</span>
+          <span class="community-note-link">コミュニティを見る <i>↗</i></span>
+        </a>
       </div>
     </section>
   </div>
